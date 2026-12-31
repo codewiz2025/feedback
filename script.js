@@ -30,13 +30,20 @@ const button = form.querySelector(".submit-button");
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   message.textContent = "";
+  const selectedServices = [...form.querySelectorAll('input[name="service"]:checked')].map(input => input.value);
+  if (!selectedServices.length) {
+    message.textContent = "Please select at least one service and complete all 15 ratings.";
+    form.querySelector('input[name="service"]')?.focus();
+    return;
+  }
   if (!form.reportValidity()) {
-    message.textContent = "Please complete the required service and all 15 ratings before submitting.";
+    message.textContent = "Please complete all 15 ratings before submitting.";
     const firstMissing = form.querySelector(":invalid");
     firstMissing?.focus();
     return;
   }
   const data = Object.fromEntries(new FormData(form).entries());
+  data.service = selectedServices;
   data.ratings = Object.fromEntries(questions.map(([key]) => [key, data[key]]));
   questions.forEach(([key]) => delete data[key]);
   button.disabled = true;
