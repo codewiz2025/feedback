@@ -17,3 +17,8 @@ main{width:min(760px,calc(100% - 32px));margin:0 auto}.intro{padding:82px 0 48px
 .service-options label:has(input:checked){border-color:var(--accent);background:#62e6c118;color:var(--accent)}
 .service-options input{accent-color:var(--accent);width:16px;height:16px;flex:none}
 @media(max-width:560px){.service-options{grid-template-columns:1fr}}
+
+
+/* Global sizing: enlarge the full interface while keeping the layout responsive. */
+html{font-size:125%}
+body{zoom:1.25}
