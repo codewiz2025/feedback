@@ -28,12 +28,13 @@ export default async (request) => {
     if (!RESEND_API_KEY || !FEEDBACK_TO || !RESEND_FROM) {
       return new Response(JSON.stringify({ error: "The feedback email service is not configured yet. Please try again later." }), { status: 500, headers: { "Content-Type": "application/json" } });
     }
-    if (!body.ratings || !body.service || Object.keys(questions).some(key => !/^[1-5]$/.test(String(body.ratings[key] || "")))) {
+    const services = Array.isArray(body.service) ? body.service.filter(value => typeof value === "string" && value.trim()).slice(0, 10) : [];
+    if (!body.ratings || !services.length || Object.keys(questions).some(key => !/^[1-5]$/.test(String(body.ratings[key] || "")))) {
       return new Response(JSON.stringify({ error: "Please provide a service and all 15 valid ratings." }), { status: 400, headers: { "Content-Type": "application/json" } });
     }
     const name = clean(body.customerName) || "Not provided";
     const email = clean(body.customerEmail) || "Not provided";
-    const service = clean(body.service);
+    const service = services.map(clean).join(", ");
     const ratings = Object.entries(questions).map(([key, label]) => `<tr><td style="padding:10px;border-bottom:1px solid #e7ebf0">${escapeHtml(label)}</td><td style="padding:10px;border-bottom:1px solid #e7ebf0;text-align:center;font-weight:700">${Number(body.ratings[key])}/5</td></tr>`).join("");
     const sections = [
       ["What they liked most", body.likedMost],
