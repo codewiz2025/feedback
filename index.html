@@ -37,12 +37,16 @@
         <div class="field-grid">
           <label class="field"><span>Your name <small>(optional)</small></span><input name="customerName" autocomplete="name" placeholder="Enter your name"></label>
           <label class="field"><span>Email address <small>(optional)</small></span><input type="email" name="customerEmail" autocomplete="email" placeholder="you@example.com"></label>
-          <label class="field full"><span>What service did you use? <b>*</b></span>
-            <select name="service" required>
-              <option value="">Choose a service</option>
-              <option>Website design / development</option><option>Web application / portal</option><option>Mobile or desktop application</option><option>Graphics / branding</option><option>Technical support / maintenance</option><option>Other</option>
-            </select>
-          </label>
+          <fieldset class="field full service-field"><legend>Which services have you used? <b>*</b></legend><p class="field-hint">Select all that apply.</p>
+            <div class="service-options">
+              <label><input type="checkbox" name="service" value="Website design / development"><span>Website design / development</span></label>
+              <label><input type="checkbox" name="service" value="Web application / portal"><span>Web application / portal</span></label>
+              <label><input type="checkbox" name="service" value="Mobile or desktop application"><span>Mobile or desktop application</span></label>
+              <label><input type="checkbox" name="service" value="Graphics / branding"><span>Graphics / branding</span></label>
+              <label><input type="checkbox" name="service" value="Technical support / maintenance"><span>Technical support / maintenance</span></label>
+              <label><input type="checkbox" name="service" value="Other"><span>Other</span></label>
+            </div>
+          </fieldset>
         </div>
       </section>
       <section class="form-card">
