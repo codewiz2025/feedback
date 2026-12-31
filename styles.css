@@ -21,4 +21,4 @@ main{width:min(760px,calc(100% - 32px));margin:0 auto}.intro{padding:82px 0 48px
 
 /* Global sizing: enlarge the full interface while keeping the layout responsive. */
 html{font-size:100%}
-body{zoom:1}
+body{zoom:1.5}
